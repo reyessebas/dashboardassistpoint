@@ -14,7 +14,7 @@
   --shadow: 0 18px 45px rgba(4, 25, 41, .15);
   --sidebar-width: 238px;
   --page-max-width: 1040px;
-  --header-height: 72px;
+  --header-height: 60px;
 }
 
 * { box-sizing: border-box; }
@@ -61,28 +61,28 @@ button, a { -webkit-tap-highlight-color: transparent; }
   min-height: var(--header-height);
   max-width: 1800px;
   margin: 0 auto;
-  padding: 8px 20px;
+  padding: 6px 18px;
   display: flex;
   align-items: center;
   gap: 14px;
 }
 .brand {
-  min-width: 480px;
+  min-width: 390px;
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
   color: #fff;
   text-decoration: none;
   margin-right: auto;
 }
 .brand-logo {
-  width: 184px;
-  height: 54px;
+  width: 128px;
+  height: 38px;
   display: block;
   object-fit: contain;
   object-position: left center;
 }
-.brand small { color: #e6f1f8; font-size: 1.12rem; line-height: 1.1; white-space: nowrap; }
+.brand small { color: #e6f1f8; font-size: 1rem; line-height: 1.1; white-space: nowrap; }
 
 .header-actions { display: flex; align-items: center; gap: 8px; }
 .language-switch, .page-control, .zoom-control {
@@ -369,9 +369,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .noscript { padding: 20px; text-align: center; background: #fff3cd; }
 
 @media (max-width: 1320px) {
-  .brand small { font-size: 1rem; }
-  .brand { min-width: 420px; gap: 14px; }
-  .brand-logo { width: 160px; height: 48px; }
+  .brand small { font-size: .9rem; }
+  .brand { min-width: 330px; gap: 12px; }
+  .brand-logo { width: 118px; height: 36px; }
   .fullscreen-button { display: none; }
 }
 @media (max-width: 1100px) {
@@ -404,11 +404,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .mobile-backdrop.visible { opacity: 1; pointer-events: auto; }
 }
 @media (max-width: 900px) {
-  :root { --header-height: 74px; }
-  .header-inner { min-height: 74px; padding: 8px 12px; }
+  :root { --header-height: 58px; }
+  .header-inner { min-height: 58px; padding: 6px 10px; }
   .brand small { display: none; }
-  .brand-logo { width: 136px; height: 42px; }
-  .brand { min-width: 136px; margin-right: auto; gap: 0; }
+  .brand-logo { width: 104px; height: 32px; }
+  .brand { min-width: 104px; margin-right: auto; gap: 0; }
   .page-control { display: none; }
   .zoom-control { display: none; }
   .primary-button { padding: 0 11px; }
