@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071c2e">
+  <meta name="description" content="Assist Point Dashboard Implementation Guide - bilingual Spanish and English corporate viewer.">
+  <title>Assist Point | Dashboard Implementation Guide</title>
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/strips/es/strip-01.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <button class="icon-button sidebar-toggle" id="sidebarToggle" type="button" aria-label="Mostrar u ocultar miniaturas" title="Miniaturas">
+        <span></span><span></span><span></span>
+      </button>
+
+      <a class="brand" href="#page-1" aria-label="Assist Point - Inicio">
+        <img src="assets/brand/assist-point-mark.png" alt="Assist Point">
+        <span class="brand-copy">
+          <strong>ASSIST POINT</strong>
+          <small id="brandSubtitle">Guía de implementación del dashboard</small>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <div class="language-switch" role="group" aria-label="Idioma">
+          <button class="language-button active" id="esButton" type="button" data-lang="es">ES</button>
+          <button class="language-button" id="enButton" type="button" data-lang="en">EN</button>
+        </div>
+
+        <div class="page-control" aria-label="Navegación de páginas">
+          <button class="icon-button" id="previousPage" type="button" aria-label="Página anterior" title="Página anterior">‹</button>
+          <label class="page-input-wrap">
+            <span id="pageLabel">Página</span>
+            <input id="pageInput" type="number" min="1" max="33" value="1" inputmode="numeric" aria-label="Número de página">
+            <span>/ 33</span>
+          </label>
+          <button class="icon-button" id="nextPage" type="button" aria-label="Página siguiente" title="Página siguiente">›</button>
+        </div>
+
+        <div class="zoom-control" aria-label="Zoom">
+          <button class="icon-button" id="zoomOut" type="button" aria-label="Alejar" title="Alejar">−</button>
+          <button class="zoom-value" id="zoomValue" type="button" title="Ajustar al ancho">100%</button>
+          <button class="icon-button" id="zoomIn" type="button" aria-label="Acercar" title="Acercar">+</button>
+        </div>
+
+        <button class="icon-button fullscreen-button" id="fullscreenButton" type="button" aria-label="Pantalla completa" title="Pantalla completa">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H3v4h2V5h2V3Zm14 4V3h-4v2h2v2h2ZM5 17H3v4h4v-2H5v-2Zm16 0h-2v2h-2v2h4v-4Z"/></svg>
+        </button>
+
+        <a class="primary-button" id="downloadButton" href="assets/docs/assist-point-es.pdf" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.17l2.59-2.58L17 11l-5 5-5-5 1.41-1.41L11 12.17V3ZM5 19h14v2H5v-2Z"/></svg>
+          <span id="downloadText">Descargar PDF</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-backdrop" id="mobileBackdrop"></div>
+
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar" aria-label="Miniaturas de páginas">
+      <div class="sidebar-header">
+        <div>
+          <strong id="contentsTitle">Contenido</strong>
+          <span id="qualityLabel">33 páginas · Calidad HD</span>
+        </div>
+        <button class="icon-button sidebar-close" id="sidebarClose" type="button" aria-label="Cerrar miniaturas">×</button>
+      </div>
+      <nav class="thumbnail-list" id="thumbnailList"></nav>
+    </aside>
+
+    <main class="document-area" id="documentArea">
+      <section class="document-intro" aria-labelledby="documentTitle">
+        <div>
+          <span class="eyebrow" id="eyebrow">DOCUMENTO CORPORATIVO BILINGÜE</span>
+          <h1 id="documentTitle">Implementación del dashboard en Google Sheets - Power BI</h1>
+          <p id="documentDescription">Vista continua de alta resolución. Desplázate verticalmente para consultar todas las páginas sin interrupciones.</p>
+        </div>
+        <div class="quality-card">
+          <span class="quality-dot"></span>
+          <div><strong>HD</strong><small id="qualityCardText">Renderizado optimizado para pantallas de alta densidad</small></div>
+        </div>
+      </section>
+
+      <section class="pages" id="pages" aria-live="polite"></section>
+
+      <footer class="document-footer">
+        <img src="assets/brand/assist-point-mark.png" alt="Assist Point">
+        <div>
+          <strong>Assist Point</strong>
+          <span id="footerText">Dashboard Implementation Guide · Español / English</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+  <noscript>
+    <div class="noscript">Este visor necesita JavaScript. Puedes abrir directamente el <a href="assets/docs/assist-point-es.pdf">PDF en español</a> o el <a href="assets/docs/assist-point-en.pdf">PDF en inglés</a>.</div>
+  </noscript>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
